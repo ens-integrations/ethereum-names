@@ -18,7 +18,7 @@ overlap, and a wallet about to send funds needs to know when they do.
 npm install @1001-digital/ethereum-names viem
 ```
 
-`viem` is a peer dependency.
+`viem` (`2.35.0` or later) is a peer dependency.
 
 ## Usage
 
