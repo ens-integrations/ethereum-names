@@ -281,6 +281,11 @@ await gwei.resolve('alice') // → resolves alice.gwei
 
 > **Note:** ENS resolution relies on viem's ENS actions, which require a chain with ENS
 > contracts configured (such as `mainnet`). GNS and WNS are live on Ethereum mainnet.
+>
+> If your chain object sets its own `ensUniversalResolver` address, make sure it is the
+> current one (`0xeeeeeeee14d718c2b47d9923deab1335e144eeee` on mainnet). `viem` 2.35.0 and
+> later cannot call the older contracts, and every ENS lookup would fail. The `mainnet`
+> chain from `viem/chains` is already up to date.
 
 ## API
 
