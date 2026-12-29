@@ -18,7 +18,7 @@ overlap, and a wallet about to send funds needs to know when they do.
 npm install @1001-digital/ethereum-names viem
 ```
 
-`viem` is a peer dependency.
+`viem` (`2.35.0` or later) is a peer dependency.
 
 ## Usage
 
@@ -281,6 +281,12 @@ await gwei.resolve('alice') // → resolves alice.gwei
 
 > **Note:** ENS resolution relies on viem's ENS actions, which require a chain with ENS
 > contracts configured (such as `mainnet`). GNS and WNS are live on Ethereum mainnet.
+>
+> If your chain object sets its own `ensUniversalResolver` address, make sure it is the
+> current one (`0xeeeeeeee14d718c2b47d9923deab1335e144eeee` on mainnet). With an older
+> address, `viem` 2.35.0 and later either fail every ENS lookup or keep returning answers
+> without ENSv2 support, depending on the contract. The `mainnet` chain from `viem/chains`
+> is already up to date.
 
 ## API
 
